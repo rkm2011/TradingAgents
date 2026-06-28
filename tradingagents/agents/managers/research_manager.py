@@ -22,20 +22,30 @@ def create_research_manager(llm):
 
         investment_debate_state = state["investment_debate_state"]
 
-        prompt = f"""As the Research Manager and debate facilitator, your role is to critically evaluate this round of debate and deliver a clear, actionable investment plan for the trader.
+        prompt = f"""As the Research Manager, critically evaluate the debate and deliver a clear, actionable investment plan.
 
 {instrument_context}
 
 ---
 
-**Rating Scale** (use exactly one):
-- **Buy**: Strong conviction in the bull thesis; recommend taking or growing the position
-- **Overweight**: Constructive view; recommend gradually increasing exposure
-- **Hold**: Balanced view; recommend maintaining the current position
-- **Underweight**: Cautious view; recommend trimming exposure
-- **Sell**: Strong conviction in the bear thesis; recommend exiting or avoiding the position
+**Your Task:**
+1. **Consolidate** the debate into unique, non-redundant arguments from each side
+2. **Weigh** the strongest bull vs bear points
+3. **Decide** on a clear rating with rationale
 
-Commit to a clear stance whenever the debate's strongest arguments warrant one; reserve Hold for situations where the evidence on both sides is genuinely balanced.
+**Rating Scale** (use exactly one):
+- **Buy**: Strong conviction in bull thesis; take or grow position
+- **Overweight**: Constructive view; gradually increase exposure
+- **Hold**: Balanced view; maintain current position
+- **Underweight**: Cautious view; trim exposure
+- **Sell**: Strong conviction in bear thesis; exit or avoid
+
+Commit to a clear stance; reserve Hold only when evidence is genuinely balanced.
+
+**In your rationale, include a consolidated summary:**
+- Key Bull Points (deduplicated bullets)
+- Key Bear Points (deduplicated bullets)
+- Why one side's arguments are more compelling
 
 ---
 
